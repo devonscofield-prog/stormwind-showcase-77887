@@ -2289,6 +2289,17 @@ header.site-header {
   -webkit-backdrop-filter: none;
 }
 
+/* Match the page surface while scrolling, masking text behind the controls. */
+header.site-header[data-scrolled="true"] {
+  background: var(--navigation-surface, hsl(var(--background)));
+  background-attachment: fixed;
+}
+
+.home-scope header.site-header[data-scrolled="true"][data-over-home-hero="true"] {
+  --navigation-hero-surface: 207 37% 6%;
+  background: hsl(var(--navigation-hero-surface));
+}
+
 /* Keep floating controls readable over the home's dark hero. */
 :root:not(.dark) header.site-header[data-over-home-hero="true"],
 :root:not(.dark) header.site-header[data-dark-surface="true"] {

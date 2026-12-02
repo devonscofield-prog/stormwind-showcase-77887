@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { 
@@ -58,10 +58,12 @@ export const Navigation = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [overHomeHero, setOverHomeHero] = useState(pathname === "/");
+  const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [techOpen, setTechOpen] = useState(false);
   const [platformOpen, setPlatformOpen] = useState(false);
-  const { theme, setTheme } = useTheme();
+  const { theme, resolvedTheme, setTheme } = useTheme();
   const { textSize, toggleTextSize } = useTextSize();
 
   useEffect(() => {
@@ -69,6 +71,21 @@ export const Navigation = () => {
       const hero = document.querySelector(".home-scope .hero-bg");
       const bounds = hero?.getBoundingClientRect();
       setOverHomeHero(pathname === "/" && Boolean(bounds && bounds.top < 40 && bounds.bottom > 96));
+      setScrolled(window.scrollY > 8);
+      const header = headerRef.current;
+      if (!header) return;
+      let surface = header.parentElement;
+      while (surface) {
+        const computed = getComputedStyle(surface);
+        if (computed.backgroundColor !== "rgba(0, 0, 0, 0)" || computed.backgroundImage !== "none") {
+          const color = computed.backgroundColor === "rgba(0, 0, 0, 0)"
+            ? "hsl(var(--background))" : computed.backgroundColor;
+          header.style.setProperty("--navigation-surface", computed.backgroundImage === "none"
+            ? color : `${computed.backgroundImage}, linear-gradient(${color}, ${color})`);
+          break;
+        }
+        surface = surface.parentElement;
+      }
     };
     updateContrast();
     window.addEventListener("scroll", updateContrast, { passive: true });
@@ -77,10 +94,10 @@ export const Navigation = () => {
       window.removeEventListener("scroll", updateContrast);
       window.removeEventListener("resize", updateContrast);
     };
-  }, [pathname]);
+  }, [pathname, resolvedTheme]);
 
   return (
-    <header data-over-home-hero={overHomeHero} data-dark-surface={pathname === "/ranges"} className="site-header absolute top-0 left-0 right-0 z-50">
+    <header ref={headerRef} data-scrolled={scrolled} data-over-home-hero={overHomeHero} data-dark-surface={pathname === "/ranges"} className="site-header fixed top-0 left-0 right-0 z-50">
       <div className="container mx-auto px-3 sm:px-4 md:px-6 py-4">
         <div className="flex items-center justify-between gap-4">
           <img 
