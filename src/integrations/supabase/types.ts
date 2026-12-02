@@ -22,6 +22,7 @@ export type Database = {
           role: string
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string | null
@@ -47,6 +48,7 @@ export type Database = {
           session_duration: number | null
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_type: string
@@ -75,6 +77,7 @@ export type Database = {
           page_url: string
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           course_category?: string | null
@@ -104,6 +107,7 @@ export type Database = {
           session_id: string
           success: boolean | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           form_type: string
@@ -136,6 +140,7 @@ export type Database = {
           scroll_depth: number | null
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           element_class?: string | null
@@ -171,6 +176,7 @@ export type Database = {
           id: string
           source: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string | null
@@ -200,6 +206,7 @@ export type Database = {
           url: string
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           browser?: string | null
           created_at?: string
@@ -238,6 +245,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -261,6 +269,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -288,6 +297,7 @@ export type Database = {
           started_at: string
           total_duration: number | null
         }
+        ComputedFields: never
         Insert: {
           device_type?: string | null
           ended_at?: string | null
@@ -334,6 +344,7 @@ export type Database = {
           video_id: string
           watch_time_seconds: number | null
         }
+        ComputedFields: never
         Insert: {
           completed?: boolean | null
           course_id?: string | null
