@@ -23,6 +23,7 @@ const DataSciencePro = lazy(() => import("./pages/DataSciencePro"));
 const BusinessSkills = lazy(() => import("./pages/BusinessSkills"));
 const ProjectManagement = lazy(() => import("./pages/ProjectManagement"));
 const AIPro = lazy(() => import("./pages/AIPro"));
+const AIAccelerator = lazy(() => import("./pages/AIAccelerator"));
 
 const Cybersecurity = lazy(() => import("./pages/Cybersecurity"));
 const Networking = lazy(() => import("./pages/Networking"));
@@ -78,6 +79,7 @@ const App = () => (
             <Route path="/business-skills" element={<BusinessSkills />} />
             <Route path="/project-management" element={<ProjectManagement />} />
             <Route path="/ai-pro" element={<AIPro />} />
+            <Route path="/ai-accelerator" element={<AIAccelerator />} />
             <Route path="/ai-learning" element={<Navigate to="/stormai-learning" replace />} />
             <Route path="/stormai-tutor" element={<AILearning />} />
             <Route path="/roi-case-studies" element={<ROICaseStudies />} />
