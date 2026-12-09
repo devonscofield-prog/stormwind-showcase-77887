@@ -2514,12 +2514,49 @@ header.site-header[data-scrolled="true"] {
   box-shadow: 0 8px 20px -8px hsl(166 100% 30% / 0.55);
 }
 
+@keyframes ai-acc-bar-rise {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes ai-acc-arrow-glide {
+  0% {
+    opacity: 0;
+    transform: translate(-26px, 14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+.ai-acc-bar {
+  animation: ai-acc-bar-rise 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ai-acc-arrow {
+  animation: ai-acc-arrow-glide 780ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ai-acc-scene:hover .ai-acc-arrow {
+  transform: translate(5px, -4px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ai-acc-banner,
   .ai-acc-aurora,
   .ai-acc-sheen,
   .ai-acc-pulse-dot::before,
-  .ai-acc-ticker-track {
+  .ai-acc-ticker-track,
+  .ai-acc-bar,
+  .ai-acc-arrow {
     animation: none;
   }
 }

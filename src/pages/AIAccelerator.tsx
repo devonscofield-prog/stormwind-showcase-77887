@@ -18,6 +18,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { PageLayout } from "@/components/PageLayout";
 import { FeatureListItem } from "@/components/FeatureListItem";
+import { AcceleratorGrowthScene } from "@/components/AcceleratorGrowthScene";
 import {
   Accordion,
   AccordionContent,
@@ -295,7 +296,24 @@ const AIAccelerator = () => {
       title="AI Accelerator"
       description="Learn to securely build your own personal agent. Four live 90-minute sessions with Raymond Lacoste, starting Tuesday, January 19, 2027. No coding required."
       breadcrumbs={[{ label: "AI & ML Training", href: "/ai-pro" }, { label: "AI Accelerator" }]}
+      hideHero
     >
+      {/* HERO */}
+      <section className="mb-20 grid items-center gap-10 pt-2 animate-fade-in lg:grid-cols-[minmax(0,1.05fr)_minmax(0,540px)]">
+        <div>
+          <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold mb-6 text-gradient-brand leading-tight pb-2">
+            AI Accelerator
+          </h1>
+          <p className="max-w-2xl text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed">
+            Learn to securely build your own personal agent. Four live 90-minute sessions with
+            Raymond Lacoste, starting Tuesday, January 19, 2027. No coding required.
+          </p>
+        </div>
+        <div className="flex items-center justify-center">
+          <AcceleratorGrowthScene />
+        </div>
+      </section>
+
       {/* WHAT YOU BUILD: interactive staircase */}
       <div className="mb-24 animate-fade-in">
         <div className={cn(gradientCard, "grid items-center gap-10 p-8 lg:grid-cols-2")}>
