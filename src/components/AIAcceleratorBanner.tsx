@@ -4,10 +4,6 @@ import { Badge } from "@/components/ui/badge";
 
 const AI_PAGE_PATHS = new Set([
   "/ai-pro",
-  "/ai-accelerator",
-  "/stormai-learning",
-  "/stormai-tutor",
-  "/phishing",
 ]);
 
 export const AIAcceleratorBanner = () => {
