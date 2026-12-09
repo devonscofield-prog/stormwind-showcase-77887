@@ -3,12 +3,10 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   BookOpen,
-  Calendar,
   ClipboardCheck,
   Compass,
   FileText,
   Layers,
-  MessageCircle,
   Quote,
   ShieldCheck,
   Sparkles,
@@ -28,8 +26,6 @@ import {
 } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
 
-const ENROLL_URL = "https://bootcamp.stormwindstudios.com/#enroll";
-const BOOK_URL = "https://bootcamp.stormwindstudios.com/book";
 const LIBRARY_URL = "https://bootcamp.stormwindstudios.com/guide-library";
 
 const gradientCard =
@@ -277,15 +273,6 @@ const faqs = [
   { q: "How much homework is there?", a: "Take-home activities are optional." },
 ];
 
-const ReserveButton = () => (
-  <Button asChild size="lg">
-    <a href={ENROLL_URL} target="_blank" rel="noopener noreferrer">
-      <Calendar className="mr-2 h-5 w-5" />
-      Reserve Your Seat
-    </a>
-  </Button>
-);
-
 const AIAccelerator = () => {
   const [active, setActive] = useState(0);
   const [autoPlay, setAutoPlay] = useState(true);
@@ -308,17 +295,6 @@ const AIAccelerator = () => {
       title="AI Accelerator"
       description="Learn to securely build your own personal agent. Four live 90-minute sessions with Raymond Lacoste, starting Tuesday, January 19, 2027. No coding required."
       breadcrumbs={[{ label: "AI & ML Training", href: "/ai-pro" }, { label: "AI Accelerator" }]}
-      heroActions={
-        <div className="flex flex-wrap justify-center gap-3">
-          <ReserveButton />
-          <Button asChild size="lg" variant="outline">
-            <a href={BOOK_URL} target="_blank" rel="noopener noreferrer">
-              <MessageCircle className="mr-2 h-5 w-5" />
-              Book a Call
-            </a>
-          </Button>
-        </div>
-      }
     >
       {/* WHAT YOU BUILD: interactive staircase */}
       <div className="mb-24 animate-fade-in">
@@ -623,9 +599,6 @@ const AIAccelerator = () => {
               </AccordionItem>
             ))}
           </Accordion>
-          <div className="mt-10 text-center">
-            <ReserveButton />
-          </div>
         </div>
       </div>
 
