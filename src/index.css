@@ -2318,3 +2318,208 @@ header.site-header[data-scrolled="true"] {
 :root:not(.dark) header.site-header nav.md\:hidden {
   background: hsl(var(--card));
 }
+
+/* AI Accelerator animated promotional banner */
+@property --ai-acc-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes ai-acc-spin {
+  to {
+    --ai-acc-angle: 360deg;
+  }
+}
+
+@keyframes ai-acc-aurora {
+  0%, 100% {
+    transform: translate3d(-4%, -6%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, 6%, 0) scale(1.08);
+  }
+}
+
+@keyframes ai-acc-sheen {
+  0%, 72% {
+    transform: translateX(-140%) skewX(-20deg);
+    opacity: 0;
+  }
+  78% {
+    opacity: 0.7;
+  }
+  96% {
+    transform: translateX(260%) skewX(-20deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ai-acc-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes ai-acc-pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
+  70%, 100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.ai-acc-banner {
+  --ai-acc-border-a: hsl(166 100% 34%);
+  --ai-acc-border-b: hsl(193 90% 48%);
+  --ai-acc-border-c: hsl(255 82% 66%);
+  --ai-acc-surface: hsl(246 40% 99% / 0.92);
+  --ai-acc-ticker-bg: hsl(250 45% 96% / 0.85);
+  --ai-acc-ticker-border: hsl(250 35% 86% / 0.8);
+  position: relative;
+  border-radius: 1.125rem;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--ai-acc-angle),
+    hsl(166 100% 34% / 0.25) 0deg,
+    var(--ai-acc-border-a) 55deg,
+    var(--ai-acc-border-b) 110deg,
+    var(--ai-acc-border-c) 165deg,
+    hsl(255 82% 66% / 0.2) 220deg,
+    hsl(166 100% 34% / 0.25) 360deg
+  );
+  box-shadow:
+    0 14px 36px -22px hsl(250 78% 50% / 0.35),
+    0 6px 20px -12px hsl(166 100% 30% / 0.22);
+  animation: ai-acc-spin 7s linear infinite;
+  transition: transform 220ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .ai-acc-banner {
+  --ai-acc-border-a: hsl(166 95% 44%);
+  --ai-acc-border-b: hsl(193 92% 62%);
+  --ai-acc-border-c: hsl(255 92% 76%);
+  --ai-acc-surface: hsl(228 45% 9% / 0.94);
+  --ai-acc-ticker-bg: hsl(228 42% 13% / 0.88);
+  --ai-acc-ticker-border: hsl(255 60% 72% / 0.16);
+  box-shadow:
+    0 18px 44px -20px hsl(255 92% 65% / 0.35),
+    0 0 28px -10px hsl(166 100% 36% / 0.3);
+}
+
+.ai-acc-banner:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 20px 44px -18px hsl(250 78% 55% / 0.42),
+    0 0 34px -8px hsl(166 100% 36% / 0.36);
+}
+
+.ai-acc-inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(1.125rem - 1.5px);
+  background: var(--ai-acc-surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.ai-acc-aurora {
+  position: absolute;
+  inset: -35% -10%;
+  pointer-events: none;
+  background:
+    radial-gradient(36% 60% at 14% 35%, hsl(166 100% 38% / 0.16), transparent 72%),
+    radial-gradient(34% 62% at 54% 15%, hsl(255 85% 68% / 0.14), transparent 72%),
+    radial-gradient(32% 55% at 88% 65%, hsl(193 92% 52% / 0.15), transparent 72%);
+  animation: ai-acc-aurora 10s ease-in-out infinite;
+}
+
+.dark .ai-acc-aurora {
+  background:
+    radial-gradient(36% 60% at 14% 35%, hsl(166 100% 42% / 0.22), transparent 72%),
+    radial-gradient(34% 62% at 54% 15%, hsl(255 92% 72% / 0.2), transparent 72%),
+    radial-gradient(32% 55% at 88% 65%, hsl(193 92% 58% / 0.2), transparent 72%);
+}
+
+.ai-acc-sheen {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 34%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    hsl(193 92% 75% / 0.18),
+    hsl(0 0% 100% / 0.22),
+    transparent
+  );
+  animation: ai-acc-sheen 6.5s ease-in-out infinite;
+}
+
+.dark .ai-acc-sheen {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    hsl(193 92% 70% / 0.12),
+    hsl(0 0% 100% / 0.12),
+    transparent
+  );
+}
+
+.ai-acc-pulse-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: hsl(166 100% 38%);
+  animation: ai-acc-pulse-ring 2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+.ai-acc-ticker {
+  position: relative;
+  overflow: hidden;
+  background: var(--ai-acc-ticker-bg);
+  border-top: 1px solid var(--ai-acc-ticker-border);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.ai-acc-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ai-acc-marquee 26s linear infinite;
+  will-change: transform;
+}
+
+.ai-acc-banner:hover .ai-acc-ticker-track,
+.ai-acc-banner:focus-within .ai-acc-ticker-track {
+  animation-play-state: paused;
+}
+
+.ai-acc-cta {
+  background: linear-gradient(135deg, hsl(166 100% 30%), hsl(177 70% 38%));
+  color: hsl(0 0% 100%);
+  box-shadow: 0 8px 20px -8px hsl(166 100% 30% / 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-acc-banner,
+  .ai-acc-aurora,
+  .ai-acc-sheen,
+  .ai-acc-pulse-dot::before,
+  .ai-acc-ticker-track {
+    animation: none;
+  }
+}
