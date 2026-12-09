@@ -30,6 +30,7 @@ const topicsMenuItems = [
   { label: "StormAI Phishing", to: "/phishing", icon: Fish, description: "AI-driven phishing tests", group: "Security" },
   { label: "Full Stack Dev", to: "/fullstack-developer", icon: Code2, description: "React, Node.js, Python, APIs", group: "Development & Data" },
   { label: "AI & ML", to: "/ai-pro", icon: Brain, description: "ChatGPT, Copilot, ML fundamentals", group: "Development & Data" },
+  { label: "AI Accelerator", to: "/ai-accelerator", icon: Sparkles, description: "Build your own personal AI agent", group: "Development & Data", subcategory: true },
   { label: "Data Science Pro", to: "/data-science-pro", icon: Database, description: "SQL Server, Power BI, Azure Data", group: "Development & Data" },
   { label: "Project Management", to: "/project-management", icon: ClipboardList, description: "PMP, CAPM, Scrum, Agile", group: "Business & Productivity" },
   { label: "Help Desk", to: "/help-desk", icon: Headphones, description: "A+, Network+, troubleshooting", group: "Business & Productivity" },
@@ -211,7 +212,11 @@ export const Navigation = () => {
                             {item.group}
                           </div>
                         )}
-                        <Link to={item.to} onClick={() => setMobileMenuOpen(false)}>
+                        <Link
+                          to={item.to}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className={item.subcategory ? "ml-6 block border-l border-border/60 pl-2" : "block"}
+                        >
                           <Button variant="ghost" className="w-full justify-start text-foreground hover:text-primary hover:bg-muted">
                             <item.icon className="w-4 h-4 mr-2 text-primary" />
                             {item.label}

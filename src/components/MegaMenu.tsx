@@ -10,6 +10,7 @@ interface MenuItemProps {
   icon: LucideIcon;
   description?: string;
   group?: string;
+  subcategory?: boolean;
 }
 
 
@@ -29,10 +30,13 @@ interface MenuItemInternalProps extends MenuItemComponentProps {
   onItemClick: () => void;
 }
 
-const MenuItem = ({ label, to, icon: Icon, description, index, isVisible, onItemClick }: MenuItemInternalProps) => (
+const MenuItem = ({ label, to, icon: Icon, description, subcategory, index, isVisible, onItemClick }: MenuItemInternalProps) => (
   <div
     role="menuitem"
-    className="rounded-lg p-3 transition-all duration-200 hover:bg-white/5 dark:hover:bg-white/5 hover:scale-[1.02]"
+    className={cn(
+      "rounded-lg p-3 transition-all duration-200 hover:bg-white/5 dark:hover:bg-white/5 hover:scale-[1.02]",
+      subcategory && "ml-6 rounded-l-none border-l border-border/60 pl-3"
+    )}
     style={{
       opacity: isVisible ? 1 : 0,
       transform: isVisible ? 'translateY(0)' : 'translateY(8px)',

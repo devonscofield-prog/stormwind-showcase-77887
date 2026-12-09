@@ -2,6 +2,7 @@ import { ReactNode, ComponentType, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Home, LucideIcon } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
+import { AIAcceleratorBanner } from "@/components/AIAcceleratorBanner";
 import { Footer } from "@/components/Footer";
 import {
   Breadcrumb,
@@ -120,6 +121,8 @@ export const PageLayout = ({
             ))}
           </BreadcrumbList>
         </Breadcrumb>
+
+        <AIAcceleratorBanner />
 
         {/* Hero Section */}
         {!hideHero && title && (
